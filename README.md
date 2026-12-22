@@ -6,6 +6,14 @@ How much of a model’s response to a small perturbation survives when the image
 
 [Training](src/train.py) · [Results](#two-ways-to-test-the-same-checkpoints) · [Per-class accuracy](results/class_accuracy.csv) · [Check the numbers](#check-the-numbers) · [Run locally](#run-locally)
 
+| FGSM at 1/255 | FGSM at 8/255 |
+| :---: | :---: |
+| [![Original terminal output at 1/255 with a breakdown by blood cell class](docs/fgsm-1.png)](docs/fgsm-1.png) | [![Original terminal output at 8/255 with a breakdown by blood cell class](docs/fgsm-8.png)](docs/fgsm-8.png) |
+
+*Original terminal captures from my course report, pages 6–7. These are the fine-tuned model’s floating-point evaluations. Select a panel to read the class counts.*
+
+The average hides a large difference between classes. When ε increases from 1/255 to 8/255, basophil accuracy drops from 78.77% to 21.23%, while platelet accuracy changes from 98.93% to 94.31%. Both panels use the same 146 basophils and 281 platelets.
+
 ## Experiment design
 
 I used a pretrained **DINOv2 ViT-S/14** as the feature extractor. Each PBC image is converted to RGB, resized to 224 × 224 and normalized with ImageNet channel statistics. A linear head maps the representation to eight class scores.
@@ -18,6 +26,21 @@ I used a pretrained **DINOv2 ViT-S/14** as the feature extractor. Each PBC image
 The second stage starts from the clean checkpoint. For each batch, I use the sign of the loss gradient with respect to the normalized image to create a second view at ε = 1/255. Both views keep the original class label. The code computes the gradient in evaluation mode, then switches back to training mode for the parameter update.
 
 Two things change together here, the training examples and the number of trainable layers. Isolating the effect of FGSM would require another clean run with the same layers unfrozen.
+
+### Training curves from the original runs
+
+[![Training and validation loss and accuracy for the clean baseline](docs/clean_training_plot.png)](docs/clean_training_plot.png)
+
+The frozen-backbone run recorded a minimum validation loss of 0.1144. [Inspect the clean training log](results/clean_log.csv).
+
+<details>
+<summary><b>Adversarial fine-tuning loss</b> · 14 epochs</summary>
+
+[![Original fine-tuning loss figure from page 6 of the report](docs/fgsm-loss.png)](docs/fgsm-loss.png)
+
+The loss rises briefly around epochs 10–11. The archived [epoch log](results/adv_log.csv) records clean and perturbed validation accuracy separately. The figure above is the loss panel from the submitted report. The [original plot export](docs/adv_training_plot.png) left its accuracy panel blank.
+
+</details>
 
 ## Two ways to test the same checkpoints
 
