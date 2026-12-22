@@ -1,0 +1,38 @@
+{
+  "clean_images": 2048,
+  "saved_images": 10240,
+  "png_files_byte_identical_to_lowest": {
+    "0.5": 2048,
+    "1": 2048,
+    "2": 2048,
+    "4": 0,
+    "8": 0
+  },
+  "by_epsilon": {
+    "0.5": {
+      "identical_images": 1895,
+      "changed_images": 153,
+      "max_rgb_level_change": 25
+    },
+    "1": {
+      "identical_images": 1895,
+      "changed_images": 153,
+      "max_rgb_level_change": 25
+    },
+    "2": {
+      "identical_images": 1895,
+      "changed_images": 153,
+      "max_rgb_level_change": 25
+    },
+    "4": {
+      "identical_images": 0,
+      "changed_images": 2048,
+      "max_rgb_level_change": 26
+    },
+    "8": {
+      "identical_images": 0,
+      "changed_images": 2048,
+      "max_rgb_level_change": 27
+    }
+  }
+}

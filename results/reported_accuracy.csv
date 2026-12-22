@@ -1,0 +1,7 @@
+condition,clean_model_pct,robust_model_pct,source
+clean,96.04,98.00,report pp.4 and 7
+0.5/255,31.79,94.43,report pp.4 and 7
+1/255,1.7,90.04,report pp.7-8
+2/255,0.39,80.66,report pp.4 and 7
+4/255,,68.21,report p.7
+8/255,0.29,56.10,report pp.4 and 7
